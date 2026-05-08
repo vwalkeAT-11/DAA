@@ -1,0 +1,106 @@
+//Q.1) Write a program to implement BFS (Breadth First Search) and determine the time complexity for the same//
+#include <stdio.h>
+
+int a[10][10], visited[10], queue[10];
+int n, front = 0, rear = -1;
+
+// BFS function
+void bfs(int start) {
+    int i;
+
+    queue[++rear] = start;
+    visited[start] = 1;
+
+    while(front <= rear) {
+        int v = queue[front++];
+        printf("%d ", v);
+
+        for(i = 0; i < n; i++) {
+            if(a[v][i] == 1 && visited[i] == 0) {
+                queue[++rear] = i;
+                visited[i] = 1;
+            }
+        }
+    }
+}
+
+int main() {
+    int i, j, start;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix:\n");
+    for(i = 0; i < n; i++)
+        for(j = 0; j < n; j++)
+            scanf("%d", &a[i][j]);
+
+    printf("Enter starting vertex: ");
+    scanf("%d", &start);
+
+    printf("BFS Traversal: ");
+    bfs(start);
+
+    return 0;
+}
+//output
+Enter number of vertices: 4
+Enter adjacency matrix:
+0 1 1 0
+1 0 0 1
+1 0 0 1
+0 1 1 0
+Enter starting vertex: 0
+
+BFS Traversal: 0 1 2 3//
+
+//Q2)Write a program to sort a given set of elements using the Selection sort method and determine the time required to sort the elements.//
+#include <stdio.h>
+#include <time.h>
+
+int main() {
+    int a[1000], n, i, j, min, temp;
+    clock_t start, end;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    start = clock();   // Start time
+
+    // Selection Sort
+    for(i = 0; i < n - 1; i++) {
+        min = i;
+
+        for(j = i + 1; j < n; j++) {
+            if(a[j] < a[min])
+                min = j;
+        }
+
+        temp = a[i];
+        a[i] = a[min];
+        a[min] = temp;
+    }
+
+    end = clock();   // End time
+
+    printf("Sorted elements:\n");
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    printf("\nTime taken = %f seconds",
+           (double)(end - start) / CLOCKS_PER_SEC);
+
+    return 0;
+}
+//output
+Enter number of elements: 5
+Enter elements:
+64 25 12 22 11
+
+Sorted elements:
+11 12 22 25 64
+Time taken = 0.000002 seconds//

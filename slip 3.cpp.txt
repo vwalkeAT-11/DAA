@@ -1,0 +1,142 @@
+ //Write a program to sort a given set of elements using the Quick sort method and determine 
+the time required to sort the elements //
+
+#include <stdio.h>
+#include <time.h>
+
+// Quick Sort function
+void quickSort(int a[], int low, int high) {
+    int i, j, pivot, temp;
+
+    if (low < high) {
+        pivot = a[low];
+        i = low;
+        j = high;
+
+        while (i < j) {
+            while (a[i] <= pivot && i < high)
+                i++;
+            while (a[j] > pivot)
+                j--;
+
+            if (i < j) {
+                temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+
+        // place pivot at correct position
+        temp = a[low];
+        a[low] = a[j];
+        a[j] = temp;
+
+        quickSort(a, low, j - 1);
+        quickSort(a, j + 1, high);
+    }
+}
+
+int main() {
+    int n, i, a[1000];
+    clock_t start, end;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    start = clock();   // start time
+
+    quickSort(a, 0, n - 1);
+
+    end = clock();     // end time
+
+    printf("Sorted elements:\n");
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    printf("\nTime taken = %f seconds",
+           (double)(end - start) / CLOCKS_PER_SEC);
+
+    return 0;
+}
+
+
+//output
+Enter number of elements: 5
+Enter elements:
+23 5 89 12 45
+Sorted elements:
+5 12 23 45 89
+Time taken = 0.000000 seconds //
+
+//Q2) Write a program to find Minimum Cost Spanning Tree of a given undirected graph using Prims algorithm //
+
+#include <stdio.h>
+
+#define MAX 10
+#define INF 999
+
+int main() {
+    int n, i, j, u, v, min, total = 0;
+    int cost[MAX][MAX], visited[MAX] = {0};
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter cost matrix:\n");
+    for(i = 0; i < n; i++) {
+        for(j = 0; j < n; j++) {
+            scanf("%d", &cost[i][j]);
+
+            // Replace 0 with INF (no edge)
+            if(cost[i][j] == 0)
+                cost[i][j] = INF;
+        }
+    }
+
+    visited[0] = 1; // start from vertex 0
+
+    printf("\nEdges in MST:\n");
+
+    for(int k = 0; k < n - 1; k++) {
+        min = INF;
+
+        for(i = 0; i < n; i++) {
+            if(visited[i]) {
+                for(j = 0; j < n; j++) {
+                    if(!visited[j] && cost[i][j] < min) {
+                        min = cost[i][j];
+                        u = i;
+                        v = j;
+                    }
+                }
+            }
+        }
+
+        printf("%d - %d : %d\n", u, v, min);
+        total += min;
+        visited[v] = 1;
+    }
+
+    printf("\nTotal cost of MST = %d\n", total);
+
+    return 0;
+}
+
+//output
+Enter number of vertices: 4
+Enter cost matrix:
+0 2 0 6
+2 0 3 8
+0 3 0 0
+6 8 0 0
+
+Edges in MST:
+0 - 1 : 2
+1 - 2 : 3
+0 - 3 : 6
+
+Total cost of MST = 11//

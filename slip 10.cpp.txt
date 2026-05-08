@@ -1,0 +1,123 @@
+//Q.1) Write a program to implement Huffman Code using greedy methods //
+#include <stdio.h>
+
+int main() {
+    int n, i, j;
+    int freq[20], temp;
+
+    printf("Enter number of characters: ");
+    scanf("%d", &n);
+
+    printf("Enter frequencies:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &freq[i]);
+
+    // Sort frequencies in ascending order
+    for(i = 0; i < n - 1; i++) {
+        for(j = i + 1; j < n; j++) {
+            if(freq[i] > freq[j]) {
+                temp = freq[i];
+                freq[i] = freq[j];
+                freq[j] = temp;
+            }
+        }
+    }
+
+    int cost = 0;
+
+    // Huffman process
+    while(n > 1) {
+        temp = freq[0] + freq[1];
+        cost += temp;
+
+        freq[1] = temp;
+
+        // Shift elements
+        for(i = 0; i < n - 1; i++)
+            freq[i] = freq[i + 1];
+
+        n--;
+
+        // Re-sort
+        for(i = 0; i < n - 1; i++) {
+            for(j = i + 1; j < n; j++) {
+                if(freq[i] > freq[j]) {
+                    temp = freq[i];
+                    freq[i] = freq[j];
+                    freq[j] = temp;
+                }
+            }
+        }
+    }
+
+    printf("Total Huffman Cost = %d", cost);
+
+    return 0;
+}
+
+//output
+Enter number of characters: 4
+Enter frequencies:
+5 9 12 13
+
+Total Huffman Cost = 78//
+
+// Q-2) Write a program to solve 4 Queens Problem using Backtracking //
+#include <stdio.h>
+
+int x[10], count = 0;
+
+// Check safe position
+int place(int k, int i) {
+    int j;
+    for(j = 1; j < k; j++) {
+        if(x[j] == i || abs(x[j] - i) == abs(j - k))
+            return 0;
+    }
+    return 1;
+}
+
+// Solve using backtracking
+void nqueen(int k, int n) {
+    int i;
+
+    for(i = 1; i <= n; i++) {
+        if(place(k, i)) {
+            x[k] = i;
+
+            if(k == n) {
+                count++;
+                printf("\nSolution %d:\n", count);
+
+                for(int r = 1; r <= n; r++) {
+                    for(int c = 1; c <= n; c++) {
+                        if(x[r] == c)
+                            printf("Q ");
+                        else
+                            printf(". ");
+                    }
+                    printf("\n");
+                }
+            }
+            else
+                nqueen(k + 1, n);
+        }
+    }
+}
+
+int main() {
+    nqueen(1, 4);
+    return 0;
+}
+//output
+Solution 1:
+. Q . .
+. . . Q
+Q . . .
+. . Q .
+
+Solution 2:
+. . Q .
+Q . . .
+. . . Q
+. Q . .//

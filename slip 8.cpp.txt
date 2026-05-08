@@ -1,0 +1,123 @@
+//Q.1) Write a program to implement Fractional Knapsack problems using Greedy Method//
+#include <stdio.h>
+
+struct Item {
+    int profit, weight;
+    float ratio;
+};
+
+int main() {
+    int n, i, j;
+    float capacity, totalProfit = 0;
+
+    printf("Enter number of items: ");
+    scanf("%d", &n);
+
+    struct Item item[n];
+
+    // Input items
+    for(i = 0; i < n; i++) {
+        printf("Enter profit and weight of item %d: ", i + 1);
+        scanf("%d %d", &item[i].profit, &item[i].weight);
+
+        item[i].ratio = (float)item[i].profit / item[i].weight;
+    }
+
+    printf("Enter knapsack capacity: ");
+    scanf("%f", &capacity);
+
+    // Sort by ratio in descending order
+    for(i = 0; i < n - 1; i++) {
+        for(j = i + 1; j < n; j++) {
+            if(item[i].ratio < item[j].ratio) {
+                struct Item temp = item[i];
+                item[i] = item[j];
+                item[j] = temp;
+            }
+        }
+    }
+
+    // Greedy selection
+    for(i = 0; i < n; i++) {
+        if(capacity >= item[i].weight) {
+            capacity -= item[i].weight;
+            totalProfit += item[i].profit;
+        } else {
+            totalProfit += item[i].ratio * capacity;
+            break;
+        }
+    }
+
+    printf("Maximum Profit = %.2f", totalProfit);
+
+    return 0;
+}
+//output
+Enter number of items: 3
+Enter profit and weight of item 1: 10 2
+Enter profit and weight of item 2: 5 3
+Enter profit and weight of item 3: 15 5
+Enter knapsack capacity: 5
+
+Maximum Profit = 25.00//
+//Q.2) Write Program to implement Traveling Salesman Problem using nearest neighbor algorithm//
+#include <stdio.h>
+
+#define MAX 10
+#define INF 999
+
+int main() {
+    int n, i, j, count = 1;
+    int cost[MAX][MAX], visited[MAX] = {0};
+    int current = 0, next, min, total = 0;
+
+    printf("Enter number of cities: ");
+    scanf("%d", &n);
+
+    printf("Enter cost matrix:\n");
+    for(i = 0; i < n; i++) {
+        for(j = 0; j < n; j++) {
+            scanf("%d", &cost[i][j]);
+
+            if(cost[i][j] == 0)
+                cost[i][j] = INF;
+        }
+    }
+
+    visited[current] = 1;
+    printf("Tour Path: %d ", current);
+
+    while(count < n) {
+        min = INF;
+
+        for(i = 0; i < n; i++) {
+            if(!visited[i] && cost[current][i] < min) {
+                min = cost[current][i];
+                next = i;
+            }
+        }
+
+        visited[next] = 1;
+        printf("-> %d ", next);
+        total += min;
+        current = next;
+        count++;
+    }
+
+    total += cost[current][0];
+    printf("-> 0");
+
+    printf("\nMinimum Cost = %d", total);
+
+    return 0;
+}
+//output
+Enter number of cities: 4
+Enter cost matrix:
+0 10 15 20
+10 0 35 25
+15 35 0 30
+20 25 30 0
+
+Tour Path: 0 -> 1 -> 3 -> 2 -> 0
+Minimum Cost = 80

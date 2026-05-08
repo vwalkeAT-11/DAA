@@ -1,0 +1,140 @@
+//Q1)Write a program for the Implementation of Kruskal’s algorithm to find minimum cost spanning tree//
+
+#include <stdio.h>
+
+#define MAX 10
+#define INF 999
+
+int main() {
+    int n, i, j, u, v, min, total = 0;
+    int cost[MAX][MAX], visited[MAX] = {0};
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter cost matrix:\n");
+    for(i = 0; i < n; i++) {
+        for(j = 0; j < n; j++) {
+            scanf("%d", &cost[i][j]);
+
+            // Replace 0 with INF (no edge)
+            if(cost[i][j] == 0)
+                cost[i][j] = INF;
+        }
+    }
+
+    visited[0] = 1; // start from vertex 0
+
+    printf("\nEdges in MST:\n");
+
+    for(int k = 0; k < n - 1; k++) {
+        min = INF;
+
+        for(i = 0; i < n; i++) {
+            if(visited[i]) {
+                for(j = 0; j < n; j++) {
+                    if(!visited[j] && cost[i][j] < min) {
+                        min = cost[i][j];
+                        u = i;
+                        v = j;
+                    }
+                }
+            }
+        }
+
+        printf("%d - %d : %d\n", u, v, min);
+        total += min;
+        visited[v] = 1;
+    }
+
+    printf("\nTotal cost of MST = %d\n", total);
+
+    return 0;
+}
+//output
+Enter number of vertices: 4
+Enter cost matrix:
+999 10 6 5
+10 999 999 15
+6 999 999 4
+5 15 4 999
+
+Edges in MST:
+0 - 3 : 5
+3 - 2 : 4
+0 - 1 : 10
+
+Total cost of MST = 19 //
+
+//Q.2) Write a program to implement Huffman Code using greedy methods and also calculate the best case and worst-case complexity.//
+
+#include <stdio.h>
+
+int main() {
+    int n, i, j;
+    int freq[20], temp;
+
+    printf("Enter number of characters: ");
+    scanf("%d", &n);
+
+    printf("Enter frequencies:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &freq[i]);
+
+    // Sort frequencies in ascending order
+    for(i = 0; i < n - 1; i++) {
+        for(j = i + 1; j < n; j++) {
+            if(freq[i] > freq[j]) {
+                temp = freq[i];
+                freq[i] = freq[j];
+                freq[j] = temp;
+            }
+        }
+    }
+
+    int cost = 0;
+
+    // Huffman process
+    while(n > 1) {
+        temp = freq[0] + freq[1];
+        cost += temp;
+
+        freq[1] = temp;
+
+        // Shift elements
+        for(i = 0; i < n - 1; i++)
+            freq[i] = freq[i + 1];
+
+        n--;
+
+        // Re-sort
+        for(i = 0; i < n - 1; i++) {
+            for(j = i + 1; j < n; j++) {
+                if(freq[i] > freq[j]) {
+                    temp = freq[i];
+                    freq[i] = freq[j];
+                    freq[j] = temp;
+                }
+            }
+        }
+    }
+
+    printf("Total Huffman Cost = %d", cost);
+
+    return 0;
+}
+
+//output
+Enter number of characters: 4
+Enter frequencies:
+5 9 12 13
+
+Total Huffman Cost = 78//
+
+
+
+
+
+
+
+

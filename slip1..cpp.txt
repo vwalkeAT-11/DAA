@@ -1,0 +1,138 @@
+//Q.1) Write a program to sort a list of n numbers in ascending order using selection sort and determine the time required to sort the elements .  //
+#include <stdio.h>
+#include <time.h>
+
+int main() {
+    int n, i, j, min, temp;
+    
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    int arr[n];
+
+    printf("Enter %d elements:\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    // Start time
+    clock_t start = clock();
+
+    // Selection Sort
+    for(i = 0; i < n - 1; i++) {
+        min = i;
+        for(j = i + 1; j < n; j++) {
+            if(arr[j] < arr[min]) {
+                min = j;
+            }
+        }
+        // Swap
+        temp = arr[i];
+        arr[i] = arr[min];
+        arr[min] = temp;
+    }
+
+    // End time
+    clock_t end = clock();
+
+    // Calculate time taken
+    double time_taken = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+    // Display sorted array
+    printf("Sorted array in ascending order:\n");
+    for(i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    printf("\nTime taken: %f seconds\n", time_taken);
+
+    return 0;
+}
+
+
+//output
+Enter number of elements: 5
+Enter 5 elements:
+5 3 8 1 2
+Sorted array in ascending order:
+1 2 3 5 8
+Time taken: 0.000000 seconds//
+
+
+
+// Q2) Write a program to sort a given set of elements using the Quick sort method and determine 
+the time required to sort the elements. Repeat the experiment for different values of n, the 
+number of elements in the list to be sorted. The elements can be read from a file or can be 
+generated using the random number generator.//
+
+
+#include <stdio.h>
+#include <time.h>
+
+// Quick Sort function
+void quickSort(int a[], int low, int high) {
+    int i, j, pivot, temp;
+
+    if (low < high) {
+        pivot = a[low];
+        i = low;
+        j = high;
+
+        while (i < j) {
+            while (a[i] <= pivot && i < high)
+                i++;
+            while (a[j] > pivot)
+                j--;
+
+            if (i < j) {
+                temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+
+        // place pivot at correct position
+        temp = a[low];
+        a[low] = a[j];
+        a[j] = temp;
+
+        quickSort(a, low, j - 1);
+        quickSort(a, j + 1, high);
+    }
+}
+
+int main() {
+    int n, i, a[1000];
+    clock_t start, end;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    start = clock();   // start time
+
+    quickSort(a, 0, n - 1);
+
+    end = clock();     // end time
+
+    printf("Sorted elements:\n");
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    printf("\nTime taken = %f seconds",
+           (double)(end - start) / CLOCKS_PER_SEC);
+
+    return 0;
+}
+
+
+//output
+Enter number of elements: 5
+Enter elements:
+23 5 89 12 45
+Sorted elements:
+5 12 23 45 89
+Time taken = 0.000000 seconds //

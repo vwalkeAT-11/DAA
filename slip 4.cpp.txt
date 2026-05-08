@@ -1,0 +1,132 @@
+//Write a program to implement a Merge Sort algorithm to sort a given set of elements and determine the time required to sort the elements //
+
+#include <stdio.h>
+#include <time.h>
+
+void merge(int a[], int low, int mid, int high) {
+    int i = low, j = mid + 1, k = low;
+    int temp[1000];
+
+    while (i <= mid && j <= high) {
+        if (a[i] < a[j])
+            temp[k++] = a[i++];
+        else
+            temp[k++] = a[j++];
+    }
+
+    while (i <= mid)
+        temp[k++] = a[i++];
+
+    while (j <= high)
+        temp[k++] = a[j++];
+
+    for (i = low; i <= high; i++)
+        a[i] = temp[i];
+}
+
+void mergeSort(int a[], int low, int high) {
+    if (low < high) {
+        int mid = (low + high) / 2;
+
+        mergeSort(a, low, mid);
+        mergeSort(a, mid + 1, high);
+        merge(a, low, mid, high);
+    }
+}
+
+int main() {
+    int n, i, a[1000];
+    clock_t start, end;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    start = clock();   // start time
+
+    mergeSort(a, 0, n - 1);
+
+    end = clock();     // end time
+
+    printf("Sorted elements:\n");
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    printf("\nTime taken = %f seconds",
+           (double)(end - start) / CLOCKS_PER_SEC);
+
+    return 0;
+}
+//output
+Enter number of elements: 5
+Enter elements:
+4 2 7 1 3
+Sorted elements:
+1 2 3 4 7
+Time taken = 0.000000 seconds//
+
+//Q2) Write a program to implement Knapsack problems using Greedy method //
+
+#include <stdio.h>
+
+// Structure for items
+struct Item {
+    int profit, weight;
+    float ratio;
+};
+
+int main() {
+    int n, i, j;
+    float capacity, totalProfit = 0;
+
+    printf("Enter number of items: ");
+    scanf("%d", &n);
+
+    struct Item items[n];
+
+    // Input profit and weight
+    for(i = 0; i < n; i++) {
+        printf("Enter profit and weight of item %d: ", i + 1);
+        scanf("%d %d", &items[i].profit, &items[i].weight);
+        items[i].ratio = (float)items[i].profit / items[i].weight;
+    }
+
+    printf("Enter capacity of knapsack: ");
+    scanf("%f", &capacity);
+
+    // Sort items by profit/weight ratio (descending)
+    for(i = 0; i < n - 1; i++) {
+        for(j = i + 1; j < n; j++) {
+            if(items[i].ratio < items[j].ratio) {
+                struct Item temp = items[i];
+                items[i] = items[j];
+                items[j] = temp;
+            }
+        }
+    }
+
+    // Apply greedy method
+    for(i = 0; i < n; i++) {
+        if(capacity >= items[i].weight) {
+            capacity -= items[i].weight;
+            totalProfit += items[i].profit;
+        } else {
+            totalProfit += items[i].ratio * capacity;
+            break;
+        }
+    }
+
+    printf("Maximum profit = %.2f\n", totalProfit);
+
+    return 0;
+}
+//output
+Enter number of items: 3
+Enter profit and weight of item 1: 10 60
+Enter profit and weight of item 2: 20 100
+Enter profit and weight of item 3: 30 120
+Enter capacity of knapsack: 50
+Maximum profit = 12.50//

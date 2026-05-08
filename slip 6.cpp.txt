@@ -1,0 +1,111 @@
+//Q1)Write a program for the Implementation of Prim’s algorithm to find minimum cost spanning tree. //
+#include <stdio.h>
+
+#define MAX 10
+#define INF 999
+
+int main() {
+    int n, i, j, u, v, min, total = 0;
+    int cost[MAX][MAX], visited[MAX] = {0};
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter cost matrix:\n");
+    for(i = 0; i < n; i++) {
+        for(j = 0; j < n; j++) {
+            scanf("%d", &cost[i][j]);
+
+            // Replace 0 with INF (no edge)
+            if(cost[i][j] == 0)
+                cost[i][j] = INF;
+        }
+    }
+
+    visited[0] = 1; // start from vertex 0
+
+    printf("\nEdges in MST:\n");
+
+    for(int k = 0; k < n - 1; k++) {
+        min = INF;
+
+        for(i = 0; i < n; i++) {
+            if(visited[i]) {
+                for(j = 0; j < n; j++) {
+                    if(!visited[j] && cost[i][j] < min) {
+                        min = cost[i][j];
+                        u = i;
+                        v = j;
+                    }
+                }
+            }
+        }
+
+        printf("%d - %d : %d\n", u, v, min);
+        total += min;
+        visited[v] = 1;
+    }
+
+    printf("\nTotal cost of MST = %d\n", total);
+
+    return 0;
+}
+
+//output
+Enter number of vertices: 4
+Enter cost matrix:
+0 2 0 6
+2 0 3 8
+0 3 0 0
+6 8 0 0
+
+Edges in MST:
+0 - 1 : 2
+1 - 2 : 3
+0 - 3 : 6
+
+Total cost of MST = 11//
+
+
+//Q2) Write a Program to find only length of Longest Common Subsequence//
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char X[100], Y[100];
+    int m, n, i, j;
+    int L[100][100];
+
+    printf("Enter first string: ");
+    scanf("%s", X);
+
+    printf("Enter second string: ");
+    scanf("%s", Y);
+
+    m = strlen(X);
+    n = strlen(Y);
+
+    // Build LCS table
+    for(i = 0; i <= m; i++) {
+        for(j = 0; j <= n; j++) {
+            if(i == 0 || j == 0)
+                L[i][j] = 0;
+            else if(X[i - 1] == Y[j - 1])
+                L[i][j] = L[i - 1][j - 1] + 1;
+            else {
+                if(L[i - 1][j] > L[i][j - 1])
+                    L[i][j] = L[i - 1][j];
+                else
+                    L[i][j] = L[i][j - 1];
+            }
+        }
+    }
+
+    printf("Length of Longest Common Subsequence = %d", L[m][n]);
+
+    return 0;
+}
+//output
+Enter first string: ABCDGH
+Enter second string: AEDFHR
+Length of Longest Common Subsequence = 3 //

@@ -1,0 +1,133 @@
+//Write a program to sort n randomly generated elements using Heapsort method.//
+
+
+#include <stdio.h>
+
+// Swap function
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+// Heapify function
+void heapify(int arr[], int n, int i) {
+    int largest = i;
+    int left = 2*i + 1;
+    int right = 2*i + 2;
+
+    if (left < n && arr[left] > arr[largest])
+        largest = left;
+
+    if (right < n && arr[right] > arr[largest])
+        largest = right;
+
+    if (largest != i) {
+        swap(&arr[i], &arr[largest]);
+        heapify(arr, n, largest);
+    }
+}
+
+// Heap Sort
+void heapSort(int arr[], int n) {
+    // Build heap
+    for (int i = n/2 - 1; i >= 0; i--)
+        heapify(arr, n, i);
+
+    // Extract elements
+    for (int i = n-1; i > 0; i--) {
+        swap(&arr[0], &arr[i]);
+        heapify(arr, i, 0);
+    }
+}
+
+int main() {
+    int n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    int arr[n];
+
+    printf("Enter elements:\n");
+    for (i = 0; i < n; i++)
+        scanf("%d", &arr[i]);
+
+    heapSort(arr, n);
+
+    printf("Sorted elements:\n");
+    for (i = 0; i < n; i++)
+        printf("%d ", arr[i]);
+
+    return 0;
+}
+
+//OUTPUT
+Enter number of elements: 5
+Enter elements:
+45 12 78 3 56
+Sorted elements:
+3 12 45 56 78
+Time taken = 0.000000 seconds //Enter number of elements: 5
+Enter elements:
+45 12 78 3 56
+Sorted elements:
+3 12 45 56 78
+Time taken = 0.000000 seconds//
+
+
+//Q2) Write a program to implement Strassen’s Matrix multiplication //
+
+#include <stdio.h>
+
+int main() {
+    int A[2][2], B[2][2], C[2][2];
+    int M1, M2, M3, M4, M5, M6, M7;
+
+    printf("Enter elements of Matrix A (2x2):\n");
+    for(int i = 0; i < 2; i++)
+        for(int j = 0; j < 2; j++)
+            scanf("%d", &A[i][j]);
+
+    printf("Enter elements of Matrix B (2x2):\n");
+    for(int i = 0; i < 2; i++)
+        for(int j = 0; j < 2; j++)
+            scanf("%d", &B[i][j]);
+
+    // Strassen’s formulas
+    M1 = (A[0][0] + A[1][1]) * (B[0][0] + B[1][1]);
+    M2 = (A[1][0] + A[1][1]) * B[0][0];
+    M3 = A[0][0] * (B[0][1] - B[1][1]);
+    M4 = A[1][1] * (B[1][0] - B[0][0]);
+    M5 = (A[0][0] + A[0][1]) * B[1][1];
+    M6 = (A[1][0] - A[0][0]) * (B[0][0] + B[0][1]);
+    M7 = (A[0][1] - A[1][1]) * (B[1][0] + B[1][1]);
+
+    // Result matrix
+    C[0][0] = M1 + M4 - M5 + M7;
+    C[0][1] = M3 + M5;
+    C[1][0] = M2 + M4;
+    C[1][1] = M1 - M2 + M3 + M6;
+
+    printf("\nResultant Matrix:\n");
+    for(int i = 0; i < 2; i++) {
+        for(int j = 0; j < 2; j++) {
+            printf("%d ", C[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+
+//output
+Enter elements of Matrix A (2x2):
+1 2
+3 4
+Enter elements of Matrix B (2x2):
+5 6
+7 8
+
+Resultant Matrix:
+19 22
+43 50 //
